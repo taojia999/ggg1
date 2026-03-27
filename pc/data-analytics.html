@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据统计 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-primary text-white hidden md:block">
+            <div class="p-4 flex items-center">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto mr-2">
+                <h1 class="text-lg font-bold">活动报名系统</h1>
+            </div>
+            <nav class="mt-6">
+                <a href="dashboard.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-dashboard w-6 text-center"></i>
+                    <span>仪表盘</span>
+                </a>
+                <a href="events-manage.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-calendar w-6 text-center"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-check-square-o w-6 text-center"></i>
+                    <span>报名审核</span>
+                </a>
+                <a href="data-analytics.html" class="flex items-center px-4 py-3 bg-white/10 border-l-4 border-white">
+                    <i class="fa fa-bar-chart w-6 text-center"></i>
+                    <span>数据统计</span>
+                </a>
+                <a href="users-manage.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-users w-6 text-center"></i>
+                    <span>用户管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-bell w-6 text-center"></i>
+                    <span>消息通知</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-cog w-6 text-center"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部导航栏 -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center">
+                        <button class="md:hidden mr-4 text-gray-600" id="menuToggle">
+                            <i class="fa fa-bars text-xl"></i>
+                        </button>
+                        <h2 class="text-xl font-bold text-gray-800">数据统计</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button class="flex items-center text-gray-600 hover:text-primary transition-all-300">
+                                <i class="fa fa-bell-o text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <span class="ml-2 text-sm font-medium text-gray-700">管理员</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主内容 -->
+            <main class="flex-1 overflow-y-auto p-4">
+                <!-- 时间筛选 -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 space-y-4 md:space-y-0">
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                            本月
+                        </button>
+                        <button class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition-all-300">
+                            上月
+                        </button>
+                        <button class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition-all-300">
+                            本季度
+                        </button>
+                        <button class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition-all-300">
+                            本年度
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <input type="date" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <span class="text-gray-500">至</span>
+                        <input type="date" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                            查询
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 数据概览 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">活动总数</p>
+                                <h3 class="text-2xl font-bold text-gray-800">127</h3>
+                                <p class="text-xs text-green-600 mt-1">
+                                    <i class="fa fa-arrow-up"></i>
+                                    <span>15% 较上月</span>
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-primary">
+                                <i class="fa fa-calendar-check-o text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">报名人次</p>
+                                <h3 class="text-2xl font-bold text-gray-800">5,283</h3>
+                                <p class="text-xs text-green-600 mt-1">
+                                    <i class="fa fa-arrow-up"></i>
+                                    <span>23% 较上月</span>
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fa fa-users text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">参与率</p>
+                                <h3 class="text-2xl font-bold text-gray-800">87.5%</h3>
+                                <p class="text-xs text-green-600 mt-1">
+                                    <i class="fa fa-arrow-up"></i>
+                                    <span>3.2% 较上月</span>
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                <i class="fa fa-line-chart text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">新增用户</p>
+                                <h3 class="text-2xl font-bold text-gray-800">342</h3>
+                                <p class="text-xs text-green-600 mt-1">
+                                    <i class="fa fa-arrow-up"></i>
+                                    <span>18% 较上月</span>
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <i class="fa fa-user-plus text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表区域 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- 活动报名趋势图 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">活动报名趋势</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="text-sm text-gray-500 hover:text-primary">日</button>
+                                <button class="text-sm text-primary font-medium">周</button>
+                                <button class="text-sm text-gray-500 hover:text-primary">月</button>
+                            </div>
+                        </div>
+                        <div class="h-80">
+                            <canvas id="registrationTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 活动类型分布图 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">活动类型分布</h3>
+                            <button class="text-sm text-primary hover:underline">
+                                查看详情
+                            </button>
+                        </div>
+                        <div class="h-80">
+                            <canvas id="eventTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- 学院参与排行 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">学院参与排行</h3>
+                            <button class="text-sm text-primary hover:underline">
+                                查看全部
+                            </button>
+                        </div>
+                        <div class="h-80">
+                            <canvas id="collegeRankingChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 用户活跃度分布 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">用户活跃度分布</h3>
+                            <button class="text-sm text-primary hover:underline">
+                                导出报告
+                            </button>
+                        </div>
+                        <div class="h-80">
+                            <canvas id="userActivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 热门活动排行 -->
+                <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-gray-800">热门活动排行</h3>
+                        <div class="flex items-center space-x-4">
+                            <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm">
+                                报名人数
+                            </button>
+                            <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-lg text-sm hover:bg-gray-50">
+                                参与率
+                            </button>
+                            <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-lg text-sm hover:bg-gray-50">
+                                满意度
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        排名
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        活动名称
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        类型
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        举办方
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        报名人数
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        参与率
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        操作
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 font-bold">
+                                                1
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">校园篮球联赛 - 决赛阶段</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">
+                                            文体活动
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        体育学院
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        200
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <span class="text-sm text-gray-900 mr-2">98%</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full" style="width: 98%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-primary hover:text-primary/80">
+                                            查看详情
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold">
+                                                2
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">人工智能与未来教育发展学术讲座</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                            学术讲座
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        计算机学院
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        100
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <span class="text-sm text-gray-900 mr-2">92%</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full" style="width: 92%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-primary hover:text-primary/80">
+                                            查看详情
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">
+                                                3
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">校园音乐节 - 乐队演出与音乐工作坊</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">
+                                            社团活动
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        学生会
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        200
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <span class="text-sm text-gray-900 mr-2">88%</span>
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full" style="width: 88%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-primary hover:text-primary/80">
+                                            查看详情
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 数据导出 -->
+                <div class="bg-white rounded-xl shadow-custom p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-gray-800">数据导出</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-all-300 cursor-pointer">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-primary">
+                                    <i class="fa fa-file-excel-o text-xl"></i>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-1">活动报名数据</h4>
+                            <p class="text-xs text-gray-500">包含所有活动的报名信息，Excel格式</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-all-300 cursor-pointer">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center text-green-600">
+                                    <i class="fa fa-file-pdf-o text-xl"></i>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-1">活动统计报告</h4>
+                            <p class="text-xs text-gray-500">包含活动数据分析和图表，PDF格式</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-all-300 cursor-pointer">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600">
+                                    <i class="fa fa-file-text-o text-xl"></i>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-1">用户参与数据</h4>
+                            <p class="text-xs text-gray-500">包含用户参与活动的详细记录，CSV格式</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 移动端侧边栏 -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="mobileMenuOverlay">
+        <div class="w-64 bg-white h-full overflow-y-auto">
+            <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto">
+                    <h1 class="ml-2 text-lg font-bold text-primary">活动报名系统</h1>
+                </div>
+                <button id="closeMenu">
+                    <i class="fa fa-times text-gray-600"></i>
+                </button>
+            </div>
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>仪表盘</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="events-manage.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-calendar w-5 text-center mr-3"></i>
+                            <span>活动管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="users-manage.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-users w-5 text-center mr-3"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="data-analytics.html" class="flex items-center px-4 py-2 text-white bg-primary rounded-lg hover:bg-primary/90 transition-all-300">
+                            <i class="fa fa-bar-chart w-5 text-center mr-3"></i>
+                            <span>数据统计</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('admin');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const closeMenu = document.getElementById('closeMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenuOverlay.classList.toggle('hidden');
+            });
+            
+            closeMenu.addEventListener('click', function() {
+                mobileMenuOverlay.classList.add('hidden');
+            });
+            
+            mobileMenuOverlay.addEventListener('click', function(e) {
+                if (e.target === mobileMenuOverlay) {
+                    mobileMenuOverlay.classList.add('hidden');
+                }
+            });
+            
+            // 初始化图表
+            initCharts();
+        });
+        
+        // 初始化图表
+        function initCharts() {
+            // 活动报名趋势图
+            const registrationTrendCtx = document.getElementById('registrationTrendChart').getContext('2d');
+            new Chart(registrationTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['第1周', '第2周', '第3周', '第4周', '第5周', '第6周', '第7周', '第8周'],
+                    datasets: [{
+                        label: '报名人数',
+                        data: [120, 190, 300, 500, 200, 300, 450, 600],
+                        borderColor: '#1e40af',
+                        backgroundColor: 'rgba(30, 64, 175, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // 活动类型分布图
+            const eventTypeCtx = document.getElementById('eventTypeChart').getContext('2d');
+            new Chart(eventTypeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['学术讲座', '文体活动', '志愿活动', '社团活动', '其他'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#3b82f6',
+                            '#f97316',
+                            '#22c55e',
+                            '#a855f7',
+                            '#6b7280'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // 学院参与排行
+            const collegeRankingCtx = document.getElementById('collegeRankingChart').getContext('2d');
+            new Chart(collegeRankingCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['计算机学院', '体育学院', '理学院', '人文学院', '商学院', '艺术学院'],
+                    datasets: [{
+                        label: '参与人数',
+                        data: [850, 720, 680, 540, 480, 320],
+                        backgroundColor: '#3b82f6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // 用户活跃度分布
+            const userActivityCtx = document.getElementById('userActivityChart').getContext('2d');
+            new Chart(userActivityCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['高度活跃', '中度活跃', '轻度活跃', '偶尔参与', '不活跃'],
+                    datasets: [{
+                        data: [25, 35, 20, 15, 5],
+                        backgroundColor: [
+                            '#22c55e',
+                            '#3b82f6',
+                            '#f97316',
+                            '#a855f7',
+                            '#ef4444'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

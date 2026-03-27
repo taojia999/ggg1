@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>高校活动报名系统 - 首页</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans pb-20">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto">
+                <h1 class="ml-2 text-lg font-bold text-primary hidden sm:block">活动报名</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="messages.html" class="relative">
+                    <i class="fa fa-bell-o text-gray-600 text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                </a>
+                <a href="profile.html" class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
+                        <i class="fa fa-user"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 搜索栏 -->
+    <div class="container mx-auto px-4 py-3">
+        <div class="relative">
+            <input type="text" placeholder="搜索活动" class="w-full pl-10 pr-4 py-2.5 bg-white rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all-300">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                <i class="fa fa-search"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- 活动分类 -->
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-gray-800">活动分类</h2>
+            <a href="events.html" class="text-sm text-primary">查看全部</a>
+        </div>
+        <div class="flex space-x-4 overflow-x-auto scrollbar-hide pb-2">
+            <a href="#" class="flex-shrink-0 bg-primary text-white px-4 py-2 rounded-full text-sm font-medium">全部</a>
+            <a href="#" class="flex-shrink-0 bg-white text-gray-700 px-4 py-2 rounded-full text-sm font-medium border border-gray-200">学术讲座</a>
+            <a href="#" class="flex-shrink-0 bg-white text-gray-700 px-4 py-2 rounded-full text-sm font-medium border border-gray-200">文体活动</a>
+            <a href="#" class="flex-shrink-0 bg-white text-gray-700 px-4 py-2 rounded-full text-sm font-medium border border-gray-200">志愿活动</a>
+            <a href="#" class="flex-shrink-0 bg-white text-gray-700 px-4 py-2 rounded-full text-sm font-medium border border-gray-200">社团活动</a>
+        </div>
+    </div>
+
+    <!-- 热门活动 -->
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-gray-800">热门活动</h2>
+            <a href="events.html?type=hot" class="text-sm text-primary">更多</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 活动卡片 1 -->
+            <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/715871161cd94c6fab196949cc21cece~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717706&x-signature=rSJL4OJLznQap1lDyws3l%2Borrio%3D" alt="学术讲座" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="bg-blue-100 text-primary text-xs px-2 py-1 rounded-full">学术讲座</span>
+                        <span class="text-xs text-gray-500">计算机学院</span>
+                    </div>
+                    <h3 class="text-base font-bold text-gray-800 mb-2 line-clamp-2">人工智能与未来教育发展学术讲座</h3>
+                    <div class="flex items-center text-xs text-gray-500 mb-3">
+                        <div class="flex items-center mr-3">
+                            <i class="fa fa-calendar-o mr-1"></i>
+                            <span>11-15 14:00</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>主楼302</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">剩余名额: 45/100</span>
+                        <a href="event-detail.html?id=1" class="bg-primary text-white text-sm px-3 py-1 rounded-full hover:bg-primary/90 transition-all-300">立即报名</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 活动卡片 2 -->
+            <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/59e13b683fc94caca73abb50dc6cf15e~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717705&x-signature=uO9pIOy4LE8Qc1PogDRDYG%2BCc%2FI%3D" alt="篮球比赛" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="bg-orange-100 text-accent text-xs px-2 py-1 rounded-full">文体活动</span>
+                        <span class="text-xs text-gray-500">体育学院</span>
+                    </div>
+                    <h3 class="text-base font-bold text-gray-800 mb-2 line-clamp-2">校园篮球联赛 - 决赛阶段</h3>
+                    <div class="flex items-center text-xs text-gray-500 mb-3">
+                        <div class="flex items-center mr-3">
+                            <i class="fa fa-calendar-o mr-1"></i>
+                            <span>11-18 15:30</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>体育馆</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">剩余名额: 0/200</span>
+                        <span class="bg-gray-200 text-gray-500 text-sm px-3 py-1 rounded-full cursor-not-allowed">名额已满</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 最新活动 -->
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-gray-800">最新活动</h2>
+            <a href="events.html?type=new" class="text-sm text-primary">更多</a>
+        </div>
+        <div class="space-y-4">
+            <!-- 活动卡片 1 -->
+            <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                <div class="flex">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bed51d26b7844c228403d8095c20c793~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717709&x-signature=2zRfKB49TIeu7QCtdVSJDCGmdcE%3D" alt="志愿活动" class="w-24 h-24 object-cover">
+                    <div class="flex-1 p-3">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">志愿活动</span>
+                            <span class="text-xs text-gray-500">11-10发布</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-800 mb-1 line-clamp-2">校园志愿服务日 - 社区环境美化活动</h3>
+                        <div class="flex items-center text-xs text-gray-500 mb-2">
+                            <div class="flex items-center mr-3">
+                                <i class="fa fa-calendar-o mr-1"></i>
+                                <span>11-20 09:00</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>校外社区</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">剩余名额: 30/50</span>
+                            <a href="event-detail.html?id=3" class="bg-primary text-white text-xs px-2 py-1 rounded-full hover:bg-primary/90 transition-all-300">报名</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 活动卡片 2 -->
+            <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                <div class="flex">
+                    <div class="w-24 h-24 bg-gray-100 flex items-center justify-center">
+                        <i class="fa fa-music text-gray-400 text-3xl"></i>
+                    </div>
+                    <div class="flex-1 p-3">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded-full">社团活动</span>
+                            <span class="text-xs text-gray-500">11-09发布</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-800 mb-1 line-clamp-2">校园音乐节 - 乐队演出与音乐工作坊</h3>
+                        <div class="flex items-center text-xs text-gray-500 mb-2">
+                            <div class="flex items-center mr-3">
+                                <i class="fa fa-calendar-o mr-1"></i>
+                                <span>11-25 18:00</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>大学生活动中心</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">剩余名额: 120/200</span>
+                            <a href="event-detail.html?id=4" class="bg-primary text-white text-xs px-2 py-1 rounded-full hover:bg-primary/90 transition-all-300">报名</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 活动卡片 3 -->
+            <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                <div class="flex">
+                    <div class="w-24 h-24 bg-gray-100 flex items-center justify-center">
+                        <i class="fa fa-flask text-gray-400 text-3xl"></i>
+                    </div>
+                    <div class="flex-1 p-3">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="bg-blue-100 text-primary text-xs px-2 py-0.5 rounded-full">学术讲座</span>
+                            <span class="text-xs text-gray-500">11-08发布</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-800 mb-1 line-clamp-2">生物医学工程前沿技术与应用研讨会</h3>
+                        <div class="flex items-center text-xs text-gray-500 mb-2">
+                            <div class="flex items-center mr-3">
+                                <i class="fa fa-calendar-o mr-1"></i>
+                                <span>11-22 13:30</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>科学馆报告厅</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">剩余名额: 60/100</span>
+                            <a href="event-detail.html?id=5" class="bg-primary text-white text-xs px-2 py-1 rounded-full hover:bg-primary/90 transition-all-300">报名</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+        <div class="flex justify-around">
+            <a href="index.html" class="flex flex-col items-center py-2 px-4 text-primary">
+                <i class="fa fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="events.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-th-large text-xl"></i>
+                <span class="text-xs mt-1">活动</span>
+            </a>
+            <a href="signin.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-qrcode text-xl"></i>
+                <span class="text-xs mt-1">签到</span>
+            </a>
+            <a href="messages.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-bell-o text-xl"></i>
+                <span class="text-xs mt-1">消息</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-user-o text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                // 如果用户未登录，跳转到登录页面
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

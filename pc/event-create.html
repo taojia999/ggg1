@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增活动 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-primary text-white hidden md:block">
+            <div class="p-4 flex items-center">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto mr-2">
+                <h1 class="text-lg font-bold">活动报名系统</h1>
+            </div>
+            <nav class="mt-6">
+                <a href="dashboard.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-dashboard w-6 text-center"></i>
+                    <span>仪表盘</span>
+                </a>
+                <a href="events-manage.html" class="flex items-center px-4 py-3 bg-white/10 border-l-4 border-white">
+                    <i class="fa fa-calendar w-6 text-center"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-check-square-o w-6 text-center"></i>
+                    <span>报名审核</span>
+                </a>
+                <a href="data-analytics.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-bar-chart w-6 text-center"></i>
+                    <span>数据统计</span>
+                </a>
+                <a href="users-manage.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-users w-6 text-center"></i>
+                    <span>用户管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-bell w-6 text-center"></i>
+                    <span>消息通知</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-cog w-6 text-center"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部导航栏 -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center">
+                        <button class="md:hidden mr-4 text-gray-600" id="menuToggle">
+                            <i class="fa fa-bars text-xl"></i>
+                        </button>
+                        <h2 class="text-xl font-bold text-gray-800">新增活动</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button class="flex items-center text-gray-600 hover:text-primary transition-all-300">
+                                <i class="fa fa-bell-o text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <span class="ml-2 text-sm font-medium text-gray-700">管理员</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主内容 -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <form>
+                    <!-- 基本信息 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-info-circle text-primary mr-2"></i>
+                            基本信息
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动名称 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" required placeholder="请输入活动名称" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动类型 <span class="text-red-500">*</span>
+                                </label>
+                                <select required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="">请选择活动类型</option>
+                                    <option value="academic">学术讲座</option>
+                                    <option value="sports">文体活动</option>
+                                    <option value="volunteer">志愿活动</option>
+                                    <option value="club">社团活动</option>
+                                    <option value="career">职业发展</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    举办学院 <span class="text-red-500">*</span>
+                                </label>
+                                <select required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="">请选择举办学院</option>
+                                    <option value="computer">计算机学院</option>
+                                    <option value="software">软件学院</option>
+                                    <option value="information">信息学院</option>
+                                    <option value="science">理学院</option>
+                                    <option value="engineering">工程学院</option>
+                                    <option value="humanities">人文学院</option>
+                                    <option value="business">商学院</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动简介 <span class="text-red-500">*</span>
+                                </label>
+                                <textarea required rows="4" placeholder="请简要介绍活动内容" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">活动封面图</label>
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-all-300 cursor-pointer">
+                                    <i class="fa fa-cloud-upload text-4xl text-gray-400 mb-2"></i>
+                                    <p class="text-gray-500">点击或拖拽文件到此处上传</p>
+                                    <p class="text-gray-400 text-sm mt-1">支持 JPG、PNG 格式，建议尺寸 1200x600</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 时间设置 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-clock-o text-primary mr-2"></i>
+                            时间设置
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    报名开始时间 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="datetime-local" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    报名截止时间 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="datetime-local" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动开始时间 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="datetime-local" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动结束时间 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="datetime-local" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 地点与人数 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-map-marker text-primary mr-2"></i>
+                            地点与人数
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    活动地点 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" required placeholder="请输入活动地点" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    详细地址
+                                </label>
+                                <input type="text" placeholder="请输入详细地址（选填）" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    人数限制 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="number" required min="1" placeholder="请输入人数限制" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    报名方式
+                                </label>
+                                <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="online">在线报名</option>
+                                    <option value="offline">现场报名</option>
+                                    <option value="both">两者均可</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 报名设置 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-clipboard text-primary mr-2"></i>
+                            报名设置
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="needAudit" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                <label for="needAudit" class="ml-2 text-sm text-gray-700">需要审核</label>
+                                <span class="ml-2 text-gray-400 text-sm">（开启后用户报名需要管理员审核才能通过）</span>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="needVerify" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                <label for="needVerify" class="ml-2 text-sm text-gray-700">需要签到码</label>
+                                <span class="ml-2 text-gray-400 text-sm">（活动现场需要输入签到码才能签到）</span>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="allowCancel" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked>
+                                <label for="allowCancel" class="ml-2 text-sm text-gray-700">允许取消报名</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="sendNotify" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked>
+                                <label for="sendNotify" class="ml-2 text-sm text-gray-700">发送报名成功通知</label>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">报名表单项</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked disabled>
+                                    <span class="ml-2 text-sm text-gray-600">姓名</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked disabled>
+                                    <span class="ml-2 text-sm text-gray-600">学号</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked disabled>
+                                    <span class="ml-2 text-sm text-gray-600">学院</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" checked disabled>
+                                    <span class="ml-2 text-sm text-gray-600">联系方式</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                    <span class="ml-2 text-sm text-gray-600">专业班级</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                    <span class="ml-2 text-sm text-gray-600">年级</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                    <span class="ml-2 text-sm text-gray-600">QQ号</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                    <span class="ml-2 text-sm text-gray-600">备注</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 活动负责人 -->
+                    <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-user text-primary mr-2"></i>
+                            活动负责人
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    负责人姓名 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" required placeholder="请输入负责人姓名" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    联系电话 <span class="text-red-500">*</span>
+                                </label>
+                                <input type="tel" required placeholder="请输入联系电话" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    电子邮箱
+                                </label>
+                                <input type="email" placeholder="请输入电子邮箱（选填）" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="flex justify-end space-x-4">
+                        <a href="events-manage.html" class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all-300">
+                            取消
+                        </a>
+                        <button type="button" class="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all-300">
+                            保存草稿
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all-300">
+                            发布活动
+                        </button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const aside = document.querySelector('aside');
+            aside.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

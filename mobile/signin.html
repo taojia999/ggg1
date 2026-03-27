@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>活动签到 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <a href="javascript:history.back()" class="mr-4">
+                <i class="fa fa-arrow-left text-gray-600 text-xl"></i>
+            </a>
+            <h1 class="text-lg font-bold text-gray-800 flex-1 text-center mr-4">活动签到</h1>
+        </div>
+    </header>
+
+    <!-- 签到方式选择 -->
+    <div class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-xl shadow-custom p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">选择签到方式</h2>
+            <div class="flex flex-col space-y-4">
+                <button id="qrcodeSigninBtn" class="flex items-center justify-center bg-primary text-white py-3 rounded-lg">
+                    <i class="fa fa-qrcode text-xl mr-2"></i>
+                    <span>扫描二维码签到</span>
+                </button>
+                <button id="locationSigninBtn" class="flex items-center justify-center bg-white text-primary border border-primary py-3 rounded-lg">
+                    <i class="fa fa-map-marker text-xl mr-2"></i>
+                    <span>定位签到</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 今日可签到活动 -->
+        <div class="bg-white rounded-xl shadow-custom p-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">今日可签到活动</h2>
+            <div class="space-y-4">
+                <!-- 活动项 1 -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-bold text-gray-800">校园志愿服务日 - 社区环境美化活动</h3>
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">可签到</span>
+                    </div>
+                    <div class="flex items-center text-xs text-gray-500 mb-3">
+                        <div class="flex items-center mr-3">
+                            <i class="fa fa-calendar-o mr-1"></i>
+                            <span>11-20 09:00-12:00</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>校外社区</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">签到时间: 08:30-09:30</span>
+                        <button class="bg-primary text-white text-xs px-3 py-1 rounded-full">立即签到</button>
+                    </div>
+                </div>
+
+                <!-- 活动项 2 -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-bold text-gray-800">人工智能与未来教育发展学术讲座</h3>
+                        <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full">未开始</span>
+                    </div>
+                    <div class="flex items-center text-xs text-gray-500 mb-3">
+                        <div class="flex items-center mr-3">
+                            <i class="fa fa-calendar-o mr-1"></i>
+                            <span>11-20 14:00-16:00</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>主楼302报告厅</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">签到时间: 13:30-14:00</span>
+                        <button class="bg-gray-200 text-gray-500 text-xs px-3 py-1 rounded-full cursor-not-allowed">签到未开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码扫描弹窗 -->
+    <div id="qrcodeModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">扫描二维码</h3>
+                <button id="closeQrcodeModal" class="text-gray-500">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="bg-gray-100 w-full h-64 flex items-center justify-center mb-4">
+                <i class="fa fa-qrcode text-gray-400 text-5xl"></i>
+                <p class="text-sm text-gray-500 mt-2">请将二维码对准摄像头</p>
+            </div>
+            <p class="text-sm text-gray-600 mb-4 text-center">扫描活动现场的二维码进行签到</p>
+            <button id="cancelQrcode" class="w-full bg-gray-100 text-gray-800 font-medium py-3 rounded-lg">取消</button>
+        </div>
+    </div>
+
+    <!-- 定位签到弹窗 -->
+    <div id="locationModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">定位签到</h3>
+                <button id="closeLocationModal" class="text-gray-500">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="bg-gray-100 w-full h-48 flex items-center justify-center mb-4">
+                <i class="fa fa-map-marker text-gray-400 text-5xl"></i>
+            </div>
+            <p class="text-sm text-gray-600 mb-4 text-center">正在获取您的位置信息，请确保已开启定位权限</p>
+            <div class="flex space-x-3">
+                <button id="cancelLocation" class="flex-1 bg-gray-100 text-gray-800 font-medium py-2.5 rounded-lg">取消</button>
+                <button id="confirmLocation" class="flex-1 bg-primary text-white font-medium py-2.5 rounded-lg">确认签到</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 签到成功弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl w-full max-w-sm p-5 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-check text-green-500 text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">签到成功</h3>
+            <p class="text-sm text-gray-600 mb-4">您已成功签到"校园志愿服务日"活动</p>
+            <p class="text-sm text-gray-500 mb-4">签到时间: 2024-11-20 08:45</p>
+            <button id="backToProfile" class="w-full bg-primary text-white font-medium py-2.5 rounded-lg">确定</button>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+        <div class="flex justify-around">
+            <a href="index.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="events.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-th-large text-xl"></i>
+                <span class="text-xs mt-1">活动</span>
+            </a>
+            <a href="signin.html" class="flex flex-col items-center py-2 px-4 text-primary">
+                <i class="fa fa-qrcode text-xl"></i>
+                <span class="text-xs mt-1">签到</span>
+            </a>
+            <a href="messages.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-bell-o text-xl"></i>
+                <span class="text-xs mt-1">消息</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-user-o text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // 二维码签到按钮点击事件
+            const qrcodeSigninBtn = document.getElementById('qrcodeSigninBtn');
+            const qrcodeModal = document.getElementById('qrcodeModal');
+            const closeQrcodeModal = document.getElementById('closeQrcodeModal');
+            const cancelQrcode = document.getElementById('cancelQrcode');
+            
+            qrcodeSigninBtn.addEventListener('click', function() {
+                qrcodeModal.classList.remove('hidden');
+            });
+            
+            closeQrcodeModal.addEventListener('click', function() {
+                qrcodeModal.classList.add('hidden');
+            });
+            
+            cancelQrcode.addEventListener('click', function() {
+                qrcodeModal.classList.add('hidden');
+            });
+            
+            // 定位签到按钮点击事件
+            const locationSigninBtn = document.getElementById('locationSigninBtn');
+            const locationModal = document.getElementById('locationModal');
+            const closeLocationModal = document.getElementById('closeLocationModal');
+            const cancelLocation = document.getElementById('cancelLocation');
+            const confirmLocation = document.getElementById('confirmLocation');
+            
+            locationSigninBtn.addEventListener('click', function() {
+                locationModal.classList.remove('hidden');
+            });
+            
+            closeLocationModal.addEventListener('click', function() {
+                locationModal.classList.add('hidden');
+            });
+            
+            cancelLocation.addEventListener('click', function() {
+                locationModal.classList.add('hidden');
+            });
+            
+            confirmLocation.addEventListener('click', function() {
+                // 模拟定位签到成功
+                locationModal.classList.add('hidden');
+                setTimeout(() => {
+                    successModal.classList.remove('hidden');
+                }, 500);
+            });
+            
+            // 立即签到按钮点击事件
+            const signinBtns = document.querySelectorAll('.border-gray-200 button');
+            const successModal = document.getElementById('successModal');
+            const backToProfile = document.getElementById('backToProfile');
+            
+            signinBtns.forEach(btn => {
+                if (btn.textContent.trim() === '立即签到') {
+                    btn.addEventListener('click', function() {
+                        // 模拟签到成功
+                        successModal.classList.remove('hidden');
+                    });
+                }
+            });
+            
+            backToProfile.addEventListener('click', function() {
+                successModal.classList.add('hidden');
+                window.location.href = 'profile.html';
+            });
+            
+            // 点击弹窗外部关闭弹窗
+            qrcodeModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+            
+            locationModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+            
+            successModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>活动详情 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans pb-20">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <a href="javascript:history.back()" class="mr-4">
+                <i class="fa fa-arrow-left text-gray-600 text-xl"></i>
+            </a>
+            <h1 class="text-lg font-bold text-gray-800 flex-1 text-center mr-4">活动详情</h1>
+        </div>
+    </header>
+
+    <!-- 活动海报 -->
+    <div class="relative">
+        <img id="eventImage" src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/715871161cd94c6fab196949cc21cece~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717706&x-signature=rSJL4OJLznQap1lDyws3l%2Borrio%3D" alt="活动海报" class="w-full h-56 object-cover">
+        <div class="absolute top-4 right-4 flex space-x-2">
+            <button id="shareBtn" class="bg-white/80 backdrop-blur-sm p-2 rounded-full text-gray-700">
+                <i class="fa fa-share-alt"></i>
+            </button>
+            <button id="favoriteBtn" class="bg-white/80 backdrop-blur-sm p-2 rounded-full text-gray-700">
+                <i class="fa fa-heart-o"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 活动信息 -->
+    <div class="container mx-auto px-4 py-4">
+        <h2 id="eventTitle" class="text-xl font-bold text-gray-800 mb-2">人工智能与未来教育发展学术讲座</h2>
+        
+        <div class="flex items-center mb-4">
+            <span id="eventCategory" class="bg-blue-100 text-primary text-xs px-2 py-1 rounded-full mr-2">学术讲座</span>
+            <span id="eventOrganizer" class="text-xs text-gray-500">计算机学院</span>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="flex items-center">
+                <i class="fa fa-calendar text-gray-500 mr-2"></i>
+                <div>
+                    <p class="text-xs text-gray-500">时间</p>
+                    <p id="eventTime" class="text-sm text-gray-800">2024-11-15 14:00-16:00</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <i class="fa fa-map-marker text-gray-500 mr-2"></i>
+                <div>
+                    <p class="text-xs text-gray-500">地点</p>
+                    <p id="eventLocation" class="text-sm text-gray-800">主楼302报告厅</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-3 mb-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fa fa-users text-primary mr-2"></i>
+                    <span class="text-sm text-gray-700">报名进度</span>
+                </div>
+                <div class="flex items-center">
+                    <span id="eventParticipants" class="text-sm font-medium text-primary">55/100</span>
+                    <span class="text-xs text-gray-500 ml-1">人已报名</span>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div id="progressBar" class="bg-primary h-2 rounded-full" style="width: 55%"></div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-4 mb-4">
+            <h3 class="text-base font-bold text-gray-800 mb-2">活动介绍</h3>
+            <p id="eventDescription" class="text-sm text-gray-600 leading-relaxed">
+                本次讲座将邀请人工智能领域知名专家，探讨AI技术如何改变未来教育模式。讲座内容包括：AI辅助教学系统的发展现状、个性化学习路径的构建、教育大数据分析与应用等热点话题。通过案例分析和互动讨论，帮助师生了解AI技术在教育领域的最新应用和发展趋势。
+            </p>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-4 mb-4">
+            <h3 class="text-base font-bold text-gray-800 mb-2">活动流程</h3>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li class="flex">
+                    <span class="bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">1</span>
+                    <span>13:30-14:00 签到入场</span>
+                </li>
+                <li class="flex">
+                    <span class="bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">2</span>
+                    <span>14:00-14:10 主持人介绍</span>
+                </li>
+                <li class="flex">
+                    <span class="bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">3</span>
+                    <span>14:10-15:30 专家讲座</span>
+                </li>
+                <li class="flex">
+                    <span class="bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">4</span>
+                    <span>15:30-16:00 问答互动</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-4 mb-4">
+            <h3 class="text-base font-bold text-gray-800 mb-2">报名须知</h3>
+            <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                <li>请提前15分钟到场，凭报名凭证入场</li>
+                <li>讲座过程中请保持安静，将手机调至静音模式</li>
+                <li>可携带笔记本记录，讲座结束后将提供电子资料</li>
+                <li>本次活动可获得2个第二课堂学分</li>
+            </ul>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-4 mb-4">
+            <h3 class="text-base font-bold text-gray-800 mb-2">主讲人信息</h3>
+            <div class="flex items-start">
+                <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-3">
+                    <i class="fa fa-user text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-gray-800">李教授</h4>
+                    <p class="text-xs text-gray-500 mb-1">人工智能研究所 所长</p>
+                    <p class="text-xs text-gray-600">专注于AI教育应用研究20年，发表论文100余篇，主持国家级科研项目多项。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部操作栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg z-40">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center">
+                <span class="text-sm text-gray-500 mr-1">报名截止时间：</span>
+                <span id="eventDeadline" class="text-sm font-medium text-gray-800">2024-11-14 23:59</span>
+            </div>
+            <div class="flex items-center">
+                <i class="fa fa-clock-o text-gray-500 mr-1"></i>
+                <span id="eventCountdown" class="text-sm font-medium text-primary">还剩2天</span>
+            </div>
+        </div>
+        <button id="registerBtn" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 rounded-lg transition-all-300 flex items-center justify-center">
+            <span>立即报名</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div id="shareModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-end justify-center">
+        <div class="bg-white rounded-t-xl w-full p-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">分享活动</h3>
+                <button id="closeShareModal" class="text-gray-500">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-4 gap-4 mb-4">
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white mb-1">
+                        <i class="fa fa-wechat text-xl"></i>
+                    </div>
+                    <span class="text-xs text-gray-700">微信</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-blue-400 flex items-center justify-center text-white mb-1">
+                        <i class="fa fa-qq text-xl"></i>
+                    </div>
+                    <span class="text-xs text-gray-700">QQ</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white mb-1">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </div>
+                    <span class="text-xs text-gray-700">微博</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-white mb-1">
+                        <i class="fa fa-link text-xl"></i>
+                    </div>
+                    <span class="text-xs text-gray-700">复制链接</span>
+                </div>
+            </div>
+            <button id="cancelShare" class="w-full bg-gray-100 text-gray-800 font-medium py-3 rounded-lg">取消</button>
+        </div>
+    </div>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // 获取URL参数中的活动ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('id') || '1';
+            
+            // 根据活动ID加载不同的活动数据（模拟）
+            loadEventData(eventId);
+            
+            // 收藏按钮点击事件
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            favoriteBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-heart-o')) {
+                    icon.classList.remove('fa-heart-o');
+                    icon.classList.add('fa-heart');
+                    icon.style.color = '#ef4444';
+                    showToast('收藏成功');
+                } else {
+                    icon.classList.remove('fa-heart');
+                    icon.classList.add('fa-heart-o');
+                    icon.style.color = '';
+                    showToast('已取消收藏');
+                }
+            });
+            
+            // 分享按钮点击事件
+            const shareBtn = document.getElementById('shareBtn');
+            const shareModal = document.getElementById('shareModal');
+            const closeShareModal = document.getElementById('closeShareModal');
+            const cancelShare = document.getElementById('cancelShare');
+            
+            shareBtn.addEventListener('click', function() {
+                shareModal.classList.remove('hidden');
+            });
+            
+            closeShareModal.addEventListener('click', function() {
+                shareModal.classList.add('hidden');
+            });
+            
+            cancelShare.addEventListener('click', function() {
+                shareModal.classList.add('hidden');
+            });
+            
+            // 点击弹窗外部关闭弹窗
+            shareModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+            
+            // 报名按钮点击事件
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.addEventListener('click', function() {
+                // 跳转到报名页面
+                window.location.href = `registration.html?id=${eventId}`;
+            });
+        });
+        
+        // 加载活动数据（模拟）
+        function loadEventData(eventId) {
+            // 模拟不同活动的数据
+            const events = {
+                '1': {
+                    title: '人工智能与未来教育发展学术讲座',
+                    category: '学术讲座',
+                    organizer: '计算机学院',
+                    time: '2024-11-15 14:00-16:00',
+                    location: '主楼302报告厅',
+                    participants: '55/100',
+                    progress: 55,
+                    deadline: '2024-11-14 23:59',
+                    countdown: '还剩2天',
+                    image: 'https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/715871161cd94c6fab196949cc21cece~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717706&x-signature=rSJL4OJLznQap1lDyws3l%2Borrio%3D',
+                    description: '本次讲座将邀请人工智能领域知名专家，探讨AI技术如何改变未来教育模式。讲座内容包括：AI辅助教学系统的发展现状、个性化学习路径的构建、教育大数据分析与应用等热点话题。通过案例分析和互动讨论，帮助师生了解AI技术在教育领域的最新应用和发展趋势。'
+                },
+                '2': {
+                    title: '校园篮球联赛 - 决赛阶段',
+                    category: '文体活动',
+                    organizer: '体育学院',
+                    time: '2024-11-18 15:30-17:30',
+                    location: '体育馆',
+                    participants: '200/200',
+                    progress: 100,
+                    deadline: '2024-11-17 23:59',
+                    countdown: '已截止',
+                    image: 'https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/59e13b683fc94caca73abb50dc6cf15e~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717705&x-signature=uO9pIOy4LE8Qc1PogDRDYG%2BCc%2FI%3D',
+                    description: '校园篮球联赛决赛阶段即将开始！经过一个月的激烈角逐，最终四强已经产生。欢迎全校师生前来观赛，为喜爱的队伍加油助威！决赛将采用单场淘汰制，冠军队伍将获得校队选拔资格。'
+                },
+                '3': {
+                    title: '校园志愿服务日 - 社区环境美化活动',
+                    category: '志愿活动',
+                    organizer: '校团委',
+                    time: '2024-11-20 09:00-12:00',
+                    location: '校外社区',
+                    participants: '20/50',
+                    progress: 40,
+                    deadline: '2024-11-19 23:59',
+                    countdown: '还剩5天',
+                    image: 'https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bed51d26b7844c228403d8095c20c793~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717709&x-signature=2zRfKB49TIeu7QCtdVSJDCGmdcE%3D',
+                    description: '为响应全国志愿服务日号召，校团委组织开展社区环境美化志愿活动。活动内容包括：社区绿化养护、公共区域清洁、垃圾分类宣传等。参与活动的同学将获得志愿服务时长认证和第二课堂学分。'
+                }
+            };
+            
+            // 获取当前活动数据
+            const event = events[eventId] || events['1'];
+            
+            // 更新页面内容
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventCategory').textContent = event.category;
+            document.getElementById('eventOrganizer').textContent = event.organizer;
+            document.getElementById('eventTime').textContent = event.time;
+            document.getElementById('eventLocation').textContent = event.location;
+            document.getElementById('eventParticipants').textContent = event.participants;
+            document.getElementById('progressBar').style.width = `${event.progress}%`;
+            document.getElementById('eventDeadline').textContent = event.deadline;
+            document.getElementById('eventCountdown').textContent = event.countdown;
+            document.getElementById('eventImage').src = event.image;
+            document.getElementById('eventImage').alt = event.title;
+            document.getElementById('eventDescription').textContent = event.description;
+            
+            // 根据报名状态更新按钮
+            const registerBtn = document.getElementById('registerBtn');
+            if (event.progress >= 100) {
+                registerBtn.textContent = '名额已满';
+                registerBtn.classList.remove('bg-primary', 'hover:bg-primary/90');
+                registerBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                registerBtn.disabled = true;
+            } else if (event.countdown === '已截止') {
+                registerBtn.textContent = '报名已截止';
+                registerBtn.classList.remove('bg-primary', 'hover:bg-primary/90');
+                registerBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                registerBtn.disabled = true;
+            }
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            // 创建提示元素
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-1/4 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-lg z-50';
+            toast.textContent = message;
+            
+            // 添加到页面
+            document.body.appendChild(toast);
+            
+            // 2秒后移除
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

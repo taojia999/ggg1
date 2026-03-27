@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-primary text-white hidden md:block">
+            <div class="p-4 flex items-center">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto mr-2">
+                <h1 class="text-lg font-bold">活动报名系统</h1>
+            </div>
+            <nav class="mt-6">
+                <a href="dashboard.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-dashboard w-6 text-center"></i>
+                    <span>仪表盘</span>
+                </a>
+                <a href="events-manage.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-calendar w-6 text-center"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-check-square-o w-6 text-center"></i>
+                    <span>报名审核</span>
+                </a>
+                <a href="data-analytics.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-bar-chart w-6 text-center"></i>
+                    <span>数据统计</span>
+                </a>
+                <a href="users-manage.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-users w-6 text-center"></i>
+                    <span>用户管理</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 hover:bg-white/10 transition-all-300">
+                    <i class="fa fa-bell w-6 text-center"></i>
+                    <span>消息通知</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 bg-white/10 border-l-4 border-white">
+                    <i class="fa fa-cog w-6 text-center"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部导航栏 -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center">
+                        <button class="md:hidden mr-4 text-gray-600" id="menuToggle">
+                            <i class="fa fa-bars text-xl"></i>
+                        </button>
+                        <h2 class="text-xl font-bold text-gray-800">系统设置</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button class="flex items-center text-gray-600 hover:text-primary transition-all-300">
+                                <i class="fa fa-bell-o text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <span class="ml-2 text-sm font-medium text-gray-700">管理员</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主内容 -->
+            <main class="flex-1 overflow-y-auto p-4">
+                <!-- 设置选项卡 -->
+                <div class="bg-white rounded-xl shadow-custom mb-6">
+                    <div class="border-b border-gray-200">
+                        <nav class="flex -mb-px">
+                            <button class="setting-tab border-primary text-primary px-6 py-4 border-b-2 font-medium text-sm" data-tab="basic">
+                                基本设置
+                            </button>
+                            <button class="setting-tab text-gray-500 hover:text-gray-700 px-6 py-4 border-b-2 border-transparent font-medium text-sm" data-tab="security">
+                                安全设置
+                            </button>
+                            <button class="setting-tab text-gray-500 hover:text-gray-700 px-6 py-4 border-b-2 border-transparent font-medium text-sm" data-tab="notification">
+                                通知设置
+                            </button>
+                            <button class="setting-tab text-gray-500 hover:text-gray-700 px-6 py-4 border-b-2 border-transparent font-medium text-sm" data-tab="storage">
+                                存储管理
+                            </button>
+                            <button class="setting-tab text-gray-500 hover:text-gray-700 px-6 py-4 border-b-2 border-transparent font-medium text-sm" data-tab="logs">
+                                系统日志
+                            </button>
+                        </nav>
+                    </div>
+                    
+                    <!-- 基本设置 -->
+                    <div class="setting-content p-6" id="basic-content">
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">系统名称</label>
+                                    <input type="text" value="高校活动报名系统" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">系统版本</label>
+                                    <input type="text" value="v1.0.0" disabled class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 text-gray-500">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">系统Logo</label>
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-12 w-auto">
+                                    <button type="button" class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition-all-300">
+                                        更换Logo
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">联系邮箱</label>
+                                    <input type="email" value="support@university.edu.cn" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">联系电话</label>
+                                    <input type="tel" value="010-12345678" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">系统描述</label>
+                                <textarea rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">高校活动报名系统是一个专为高校师生设计的活动管理平台，支持活动发布、报名、签到、数据统计等功能。</textarea>
+                            </div>
+                            
+                            <div class="flex items-center mb-6">
+                                <input type="checkbox" id="enableRegistration" checked class="rounded text-primary focus:ring-primary">
+                                <label for="enableRegistration" class="ml-2 text-sm text-gray-700">允许新用户注册</label>
+                            </div>
+                            
+                            <div class="flex items-center mb-6">
+                                <input type="checkbox" id="enableAudit" checked class="rounded text-primary focus:ring-primary">
+                                <label for="enableAudit" class="ml-2 text-sm text-gray-700">新用户注册需要审核</label>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-all-300 mr-2">
+                                    取消
+                                </button>
+                                <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                                    保存设置
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 安全设置 -->
+                    <div class="setting-content p-6 hidden" id="security-content">
+                        <form>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">密码策略</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">最小密码长度</label>
+                                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="6">6位</option>
+                                            <option value="8" selected>8位</option>
+                                            <option value="10">10位</option>
+                                            <option value="12">12位</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">密码复杂度</label>
+                                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="low">低（仅字母数字）</option>
+                                            <option value="medium" selected>中（必须包含大小写字母和数字）</option>
+                                            <option value="high">高（必须包含大小写字母、数字和特殊字符）</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">登录安全</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enable2FA" class="rounded text-primary focus:ring-primary">
+                                            <label for="enable2FA" class="ml-2 text-sm text-gray-700">启用两步验证</label>
+                                        </div>
+                                        <button type="button" class="text-primary text-sm hover:underline">配置</button>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enableIPLimit" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="enableIPLimit" class="ml-2 text-sm text-gray-700">限制同一IP多次登录尝试</label>
+                                        </div>
+                                        <button type="button" class="text-primary text-sm hover:underline">配置</button>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enableLoginLog" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="enableLoginLog" class="ml-2 text-sm text-gray-700">记录登录日志</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">会话管理</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">会话超时时间（分钟）</label>
+                                        <input type="number" value="30" min="5" max="120" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">记住登录状态（天）</label>
+                                        <input type="number" value="7" min="1" max="30" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">访问控制</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enableWhitelist" class="rounded text-primary focus:ring-primary">
+                                            <label for="enableWhitelist" class="ml-2 text-sm text-gray-700">启用IP白名单</label>
+                                        </div>
+                                        <button type="button" class="text-primary text-sm hover:underline">管理白名单</button>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="enableHTTPS" checked class="rounded text-primary focus:ring-primary">
+                                        <label for="enableHTTPS" class="ml-2 text-sm text-gray-700">强制使用HTTPS</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-all-300 mr-2">
+                                    取消
+                                </button>
+                                <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                                    保存设置
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 通知设置 -->
+                    <div class="setting-content p-6 hidden" id="notification-content">
+                        <form>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">邮件通知</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enableEmailNotification" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="enableEmailNotification" class="ml-2 text-sm text-gray-700">启用邮件通知</label>
+                                        </div>
+                                        <button type="button" class="text-primary text-sm hover:underline">配置SMTP</button>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-6">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="emailRegistration" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="emailRegistration" class="ml-2 text-sm text-gray-700">注册通知</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="emailActivityApproval" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="emailActivityApproval" class="ml-2 text-sm text-gray-700">活动审核通知</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="emailActivityReminder" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="emailActivityReminder" class="ml-2 text-sm text-gray-700">活动提醒</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="emailSystemNotice" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="emailSystemNotice" class="ml-2 text-sm text-gray-700">系统公告</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">短信通知</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="enableSMSNotification" class="rounded text-primary focus:ring-primary">
+                                            <label for="enableSMSNotification" class="ml-2 text-sm text-gray-700">启用短信通知</label>
+                                        </div>
+                                        <button type="button" class="text-primary text-sm hover:underline">配置短信接口</button>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-6">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="smsRegistration" class="rounded text-primary focus:ring-primary" disabled>
+                                            <label for="smsRegistration" class="ml-2 text-sm text-gray-700">注册通知</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="smsActivityReminder" class="rounded text-primary focus:ring-primary" disabled>
+                                            <label for="smsActivityReminder" class="ml-2 text-sm text-gray-700">活动提醒</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">系统通知</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="enableSystemNotification" checked class="rounded text-primary focus:ring-primary">
+                                        <label for="enableSystemNotification" class="ml-2 text-sm text-gray-700">启用系统内通知</label>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-6">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="systemActivityUpdate" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="systemActivityUpdate" class="ml-2 text-sm text-gray-700">活动状态更新</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="systemApprovalResult" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="systemApprovalResult" class="ml-2 text-sm text-gray-700">审核结果通知</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="systemPointsChange" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="systemPointsChange" class="ml-2 text-sm text-gray-700">积分变动通知</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="systemAnnouncement" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="systemAnnouncement" class="ml-2 text-sm text-gray-700">系统公告通知</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">推送设置</label>
+                                <div class="space-y-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="enablePushNotification" checked class="rounded text-primary focus:ring-primary">
+                                        <label for="enablePushNotification" class="ml-2 text-sm text-gray-700">启用推送通知</label>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-6">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="pushActivityStart" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="pushActivityStart" class="ml-2 text-sm text-gray-700">活动开始前提醒</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="pushNewActivity" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="pushNewActivity" class="ml-2 text-sm text-gray-700">新活动推荐</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-all-300 mr-2">
+                                    取消
+                                </button>
+                                <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                                    保存设置
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 存储管理 -->
+                    <div class="setting-content p-6 hidden" id="storage-content">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">存储概览</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-blue-50 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <p class="text-sm text-gray-600">总存储空间</p>
+                                        <p class="text-sm font-medium text-gray-800">100GB</p>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 35%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500">已使用 35GB，剩余 65GB</p>
+                                </div>
+                                <div class="bg-green-50 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <p class="text-sm text-gray-600">数据库存储</p>
+                                        <p class="text-sm font-medium text-gray-800">5GB</p>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 40%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500">已使用 2GB，剩余 3GB</p>
+                                </div>
+                                <div class="bg-yellow-50 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <p class="text-sm text-gray-600">文件存储</p>
+                                        <p class="text-sm font-medium text-gray-800">95GB</p>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                        <div class="bg-yellow-600 h-2 rounded-full" style="width: 35%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500">已使用 33GB，剩余 62GB</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">存储设置</h3>
+                            <form>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">文件上传限制（MB）</label>
+                                        <input type="number" value="50" min="1" max="200" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">单个用户存储空间（GB）</label>
+                                        <input type="number" value="2" min="1" max="10" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">允许上传的文件类型</label>
+                                    <input type="text" value="jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,zip,rar" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <p class="text-xs text-gray-500 mt-1">用逗号分隔，不包含点号</p>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">存储策略</label>
+                                    <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="local" selected>本地存储</option>
+                                        <option value="oss">阿里云OSS</option>
+                                        <option value="cos">腾讯云COS</option>
+                                        <option value="s3">Amazon S3</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-all-300 mr-2">
+                                        取消
+                                    </button>
+                                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                                        保存设置
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">数据管理</h3>
+                            <div class="space-y-4">
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-sm font-medium text-gray-800">数据库备份</h4>
+                                        <div class="flex space-x-2">
+                                            <button type="button" class="bg-primary text-white px-3 py-1 rounded text-sm hover:bg-primary/90 transition-all-300">
+                                                立即备份
+                                            </button>
+                                            <button type="button" class="text-primary text-sm hover:underline">
+                                                备份历史
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="autoBackup" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="autoBackup" class="ml-2 text-xs text-gray-600">启用自动备份</label>
+                                        </div>
+                                        <select class="text-xs border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary focus:border-transparent">
+                                            <option value="daily">每天</option>
+                                            <option value="weekly" selected>每周</option>
+                                            <option value="monthly">每月</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-sm font-medium text-gray-800">清理缓存</h4>
+                                        <button type="button" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700 transition-all-300">
+                                            清理
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-600">当前缓存大小：235MB</p>
+                                </div>
+                                
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-sm font-medium text-gray-800">清理临时文件</h4>
+                                        <button type="button" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700 transition-all-300">
+                                            清理
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-600">当前临时文件大小：156MB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 系统日志 -->
+                    <div class="setting-content p-6 hidden" id="logs-content">
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">日志查询</h3>
+                                <div class="flex items-center space-x-2">
+                                    <input type="date" class="border border-gray-300 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <span class="text-gray-500">至</span>
+                                    <input type="date" class="border border-gray-300 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <button class="bg-primary text-white px-3 py-1 rounded text-sm hover:bg-primary/90 transition-all-300">
+                                        查询
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <button class="bg-primary text-white px-3 py-1 rounded-full text-sm">
+                                    全部
+                                </button>
+                                <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-full text-sm hover:bg-gray-50 transition-all-300">
+                                    登录日志
+                                </button>
+                                <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-full text-sm hover:bg-gray-50 transition-all-300">
+                                    操作日志
+                                </button>
+                                <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-full text-sm hover:bg-gray-50 transition-all-300">
+                                    错误日志
+                                </button>
+                                <button class="bg-white text-gray-700 border border-gray-300 px-3 py-1 rounded-full text-sm hover:bg-gray-50 transition-all-300">
+                                    系统日志
+                                </button>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead>
+                                            <tr class="bg-gray-50 border-b border-gray-200">
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    时间
+                                                </th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    类型
+                                                </th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    用户
+                                                </th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    IP地址
+                                                </th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    操作内容
+                                                </th>
+                                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    状态
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    2024-11-20 14:30:25
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                                        登录
+                                                    </span>
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-900">
+                                                    管理员
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    192.168.1.100
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    管理员登录系统
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                        成功
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    2024-11-20 13:45:12
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                        操作
+                                                    </span>
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-900">
+                                                    管理员
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    192.168.1.100
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    创建新活动"人工智能与未来教育发展学术讲座"
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                        成功
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    2024-11-20 12:15:33
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                        错误
+                                                    </span>
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-900">
+                                                    张三
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    192.168.1.150
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    上传活动图片时文件大小超过限制
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                                        失败
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    2024-11-20 10:22:45
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">
+                                                        系统
+                                                    </span>
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-900">
+                                                    系统
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    127.0.0.1
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap text-xs text-gray-500">
+                                                    系统自动备份数据库
+                                                </td>
+                                                <td class="px-4 py-2 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                        成功
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- 分页 -->
+                                <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+                                    <div class="flex-1 flex justify-between sm:hidden">
+                                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                            上一页
+                                        </a>
+                                        <a href="#" class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                            下一页
+                                        </a>
+                                    </div>
+                                    <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                                        <div>
+                                            <p class="text-sm text-gray-700">
+                                                显示 <span class="font-medium">1</span> 到 <span class="font-medium">4</span> 条，共 <span class="font-medium">42</span> 条记录
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                                                <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                                    <span class="sr-only">上一页</span>
+                                                    <i class="fa fa-chevron-left"></i>
+                                                </a>
+                                                <a href="#" aria-current="page" class="z-10 bg-primary border-primary text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                                    1
+                                                </a>
+                                                <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                                    2
+                                                </a>
+                                                <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                                    3
+                                                </a>
+                                                <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+                                                    ...
+                                                </span>
+                                                <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                                    11
+                                                </a>
+                                                <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                                    <span class="sr-only">下一页</span>
+                                                    <i class="fa fa-chevron-right"></i>
+                                                </a>
+                                            </nav>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">日志设置</h3>
+                            <form>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">日志保留时间（天）</label>
+                                        <input type="number" value="30" min="7" max="365" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">日志级别</label>
+                                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="debug">Debug</option>
+                                            <option value="info" selected>Info</option>
+                                            <option value="warn">Warn</option>
+                                            <option value="error">Error</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">日志记录项</label>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="logLogin" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="logLogin" class="ml-2 text-sm text-gray-700">登录日志</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="logOperation" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="logOperation" class="ml-2 text-sm text-gray-700">操作日志</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="logError" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="logError" class="ml-2 text-sm text-gray-700">错误日志</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="logSystem" checked class="rounded text-primary focus:ring-primary">
+                                            <label for="logSystem" class="ml-2 text-sm text-gray-700">系统日志</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-all-300 mr-2">
+                                        取消
+                                    </button>
+                                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all-300">
+                                        保存设置
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 移动端侧边栏 -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="mobileMenuOverlay">
+        <div class="w-64 bg-white h-full overflow-y-auto">
+            <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-8 w-auto">
+                    <h1 class="ml-2 text-lg font-bold text-primary">活动报名系统</h1>
+                </div>
+                <button id="closeMenu">
+                    <i class="fa fa-times text-gray-600"></i>
+                </button>
+            </div>
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>仪表盘</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="events-manage.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-calendar w-5 text-center mr-3"></i>
+                            <span>活动管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="users-manage.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-users w-5 text-center mr-3"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="data-analytics.html" class="flex items-center px-4 py-2 text-gray-600 rounded-lg hover:bg-gray-100 transition-all-300">
+                            <i class="fa fa-bar-chart w-5 text-center mr-3"></i>
+                            <span>数据统计</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-4 py-2 text-white bg-primary rounded-lg hover:bg-primary/90 transition-all-300">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('admin');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const closeMenu = document.getElementById('closeMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenuOverlay.classList.toggle('hidden');
+            });
+            
+            closeMenu.addEventListener('click', function() {
+                mobileMenuOverlay.classList.add('hidden');
+            });
+            
+            mobileMenuOverlay.addEventListener('click', function(e) {
+                if (e.target === mobileMenuOverlay) {
+                    mobileMenuOverlay.classList.add('hidden');
+                }
+            });
+            
+            // 设置选项卡切换
+            const settingTabs = document.querySelectorAll('.setting-tab');
+            const settingContents = document.querySelectorAll('.setting-content');
+            
+            settingTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除所有选项卡的活动状态
+                    settingTabs.forEach(t => {
+                        t.classList.remove('border-primary', 'text-primary');
+                        t.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700');
+                    });
+                    
+                    // 隐藏所有内容
+                    settingContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    // 激活当前选项卡
+                    this.classList.add('border-primary', 'text-primary');
+                    this.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700');
+                    
+                    // 显示对应内容
+                    document.getElementById(`${tabId}-content`).classList.remove('hidden');
+                });
+            });
+            
+            // 短信通知主开关控制子选项
+            const enableSMSNotification = document.getElementById('enableSMSNotification');
+            const smsOptions = document.querySelectorAll('#smsRegistration, #smsActivityReminder');
+            
+            if (enableSMSNotification && smsOptions.length > 0) {
+                enableSMSNotification.addEventListener('change', function() {
+                    smsOptions.forEach(option => {
+                        option.disabled = !this.checked;
+                    });
+                });
+                
+                // 初始化状态
+                smsOptions.forEach(option => {
+                    option.disabled = !enableSMSNotification.checked;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高校活动报名系统 - 管理后台登录</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+        <!-- 左侧背景 -->
+        <div class="bg-gradient-blue text-white p-8 md:w-1/2 flex flex-col justify-between">
+            <div>
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/451b467934614da5b112450481618483~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260310145406625A1D8DEBE491DC5CC3&rrcfp=f06b921b&x-expires=1775717685&x-signature=66qRIZ3peOGT4DoRegheTPo21rQ%3D" alt="Logo" class="h-16 mb-8">
+                <h1 class="text-3xl font-bold mb-4">高校活动报名系统</h1>
+                <p class="text-lg text-white/80 mb-6">管理后台</p>
+                <p class="text-white/70 mb-2">系统功能：</p>
+                <ul class="space-y-2 text-white/80">
+                    <li class="flex items-center">
+                        <i class="fa fa-check-circle mr-2"></i>
+                        <span>活动发布与管理</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-check-circle mr-2"></i>
+                        <span>报名审核与签到</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-check-circle mr-2"></i>
+                        <span>数据统计与分析</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-check-circle mr-2"></i>
+                        <span>用户与权限管理</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="text-white/60 text-sm">
+                © 2026 高校活动报名系统 版权所有
+            </div>
+        </div>
+        
+        <!-- 右侧登录表单 -->
+        <div class="p-8 md:w-1/2 flex items-center justify-center">
+            <div class="w-full max-w-md">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">管理员登录</h2>
+                <form id="loginForm" class="space-y-6">
+                    <!-- 账号输入 -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">账号</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                                <i class="fa fa-user"></i>
+                            </span>
+                            <input type="text" id="username" name="username" placeholder="请输入账号" 
+                                   class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all-300"
+                                   required>
+                        </div>
+                    </div>
+
+                    <!-- 密码输入 -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                                <i class="fa fa-lock"></i>
+                            </span>
+                            <input type="password" id="password" name="password" placeholder="请输入密码" 
+                                   class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all-300"
+                                   required>
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500">
+                                <i class="fa fa-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 记住密码 -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" name="remember" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="remember" class="ml-2 block text-sm text-gray-700">记住我</label>
+                        </div>
+                        <a href="#" class="text-sm text-primary hover:text-secondary transition-all-300">忘记密码？</a>
+                    </div>
+
+                    <!-- 登录按钮 -->
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2.5 px-4 rounded-lg transition-all-300 flex items-center justify-center">
+                        <span>登录</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </button>
+                </form>
+
+                <!-- 登录提示 -->
+                <div class="mt-6 text-center text-sm text-gray-500">
+                    <p>请使用管理员账号登录系统</p>
+                    <p class="mt-1">如无账号，请联系系统管理员</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 密码显示/隐藏切换
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            
+            // 切换图标
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        // 登录表单提交
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // 简单验证
+            if (!username || !password) {
+                alert('请输入账号和密码');
+                return;
+            }
+            
+            // 模拟登录成功，跳转到仪表盘
+            // 在实际应用中，这里应该发送请求到服务器进行身份验证
+            localStorage.setItem('admin', JSON.stringify({
+                username: username,
+                name: '管理员',
+                role: 'admin'
+            }));
+            
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

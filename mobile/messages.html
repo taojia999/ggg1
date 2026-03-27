@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>消息中心 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans pb-20">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <h1 class="text-lg font-bold text-gray-800 flex-1 text-center">消息中心</h1>
+            <button id="markAllRead" class="text-primary text-sm">全部已读</button>
+        </div>
+    </header>
+
+    <!-- 消息分类标签 -->
+    <div class="bg-white shadow-sm mb-4">
+        <div class="flex">
+            <button class="message-tab flex-1 py-3 text-center text-sm font-medium text-primary border-b-2 border-primary">
+                全部
+            </button>
+            <button class="message-tab flex-1 py-3 text-center text-sm font-medium text-gray-500">
+                活动通知
+            </button>
+            <button class="message-tab flex-1 py-3 text-center text-sm font-medium text-gray-500">
+                系统消息
+            </button>
+        </div>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="container mx-auto px-4 py-2">
+        <div class="space-y-4">
+            <!-- 今天 -->
+            <div>
+                <h2 class="text-xs text-gray-500 mb-2">今天</h2>
+                
+                <!-- 消息项 1 - 未读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-check-circle"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">报名审核通过</h3>
+                                <span class="text-xs text-gray-500">10:30</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">您报名的"校园志愿服务日 - 社区环境美化活动"已通过审核，请按时参加。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">活动通知</span>
+                                <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 消息项 2 - 未读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-bell"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">活动提醒</h3>
+                                <span class="text-xs text-gray-500">09:15</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">"人工智能与未来教育发展学术讲座"将于明天14:00开始，请提前15分钟到场签到。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full">活动通知</span>
+                                <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 昨天 -->
+            <div>
+                <h2 class="text-xs text-gray-500 mb-2">昨天</h2>
+                
+                <!-- 消息项 3 - 已读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-clock-o"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">活动时间变更</h3>
+                                <span class="text-xs text-gray-500">昨天 16:45</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">您报名的"生物医学工程前沿技术与应用研讨会"时间变更为11月22日13:30，请知悉。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded-full">活动通知</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 消息项 4 - 已读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-trophy"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">学分发放</h3>
+                                <span class="text-xs text-gray-500">昨天 14:20</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">您参与的"校园音乐节 - 乐队演出与音乐工作坊"已发放2个第二课堂学分，请注意查收。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded-full">系统消息</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 更早 -->
+            <div>
+                <h2 class="text-xs text-gray-500 mb-2">更早</h2>
+                
+                <!-- 消息项 5 - 已读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-times-circle"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">报名审核驳回</h3>
+                                <span class="text-xs text-gray-500">11-16</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">您报名的"校园篮球联赛 - 决赛阶段"未通过审核，原因：名额已满，您已被加入候补名单。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded-full">活动通知</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 消息项 6 - 已读 -->
+                <div class="bg-white rounded-xl shadow-custom p-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                            <i class="fa fa-info-circle"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-sm font-bold text-gray-800">系统公告</h3>
+                                <span class="text-xs text-gray-500">11-10</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">系统将于11月12日凌晨2:00-4:00进行维护升级，期间可能影响部分功能使用，请提前做好准备。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full">系统消息</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+        <div class="flex justify-around">
+            <a href="index.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="events.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-th-large text-xl"></i>
+                <span class="text-xs mt-1">活动</span>
+            </a>
+            <a href="signin.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-qrcode text-xl"></i>
+                <span class="text-xs mt-1">签到</span>
+            </a>
+            <a href="messages.html" class="flex flex-col items-center py-2 px-4 text-primary">
+                <i class="fa fa-bell text-xl"></i>
+                <span class="text-xs mt-1">消息</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-user-o text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // 消息分类标签切换
+            const messageTabs = document.querySelectorAll('.message-tab');
+            messageTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有标签的活动状态
+                    messageTabs.forEach(t => {
+                        t.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                        t.classList.add('text-gray-500');
+                    });
+                    
+                    // 激活当前标签
+                    this.classList.add('text-primary', 'border-b-2', 'border-primary');
+                    this.classList.remove('text-gray-500');
+                    
+                    // 这里可以添加实际的消息筛选逻辑
+                    filterMessages(this.textContent.trim());
+                });
+            });
+            
+            // 全部已读按钮点击事件
+            const markAllReadBtn = document.getElementById('markAllRead');
+            markAllReadBtn.addEventListener('click', function() {
+                // 移除所有未读标记
+                const unreadDots = document.querySelectorAll('.bg-red-500.rounded-full');
+                unreadDots.forEach(dot => {
+                    dot.remove();
+                });
+                
+                // 显示提示消息
+                showToast('已将全部消息标记为已读');
+            });
+            
+            // 点击消息项标记为已读
+            const messageItems = document.querySelectorAll('.bg-white.rounded-xl');
+            messageItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const unreadDot = this.querySelector('.bg-red-500.rounded-full');
+                    if (unreadDot) {
+                        unreadDot.remove();
+                    }
+                });
+            });
+        });
+        
+        // 筛选消息
+        function filterMessages(category) {
+            console.log(`筛选消息类别: ${category}`);
+            // 实际实现时，这里应该根据类别显示或隐藏对应的消息项
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            // 创建提示元素
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-1/4 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-lg z-50';
+            toast.textContent = message;
+            
+            // 添加到页面
+            document.body.appendChild(toast);
+            
+            // 2秒后移除
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

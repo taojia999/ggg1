@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>个人中心 - 高校活动报名系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .shadow-custom {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans pb-20">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <h1 class="text-lg font-bold text-gray-800 flex-1 text-center">个人中心</h1>
+        </div>
+    </header>
+
+    <!-- 用户信息卡片 -->
+    <div class="bg-primary text-white p-5">
+        <div class="flex items-center">
+            <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center text-white text-2xl mr-4">
+                <i class="fa fa-user"></i>
+            </div>
+            <div>
+                <h2 id="userName" class="text-xl font-bold mb-1">张三</h2>
+                <p id="userInfo" class="text-sm text-white/80">计算机学院 | 软件工程 | 软件1班</p>
+            </div>
+        </div>
+        <div class="flex justify-between mt-5">
+            <div class="text-center">
+                <p class="text-2xl font-bold">12</p>
+                <p class="text-xs text-white/80">已报名</p>
+            </div>
+            <div class="text-center">
+                <p class="text-2xl font-bold">8</p>
+                <p class="text-xs text-white/80">已参与</p>
+            </div>
+            <div class="text-center">
+                <p class="text-2xl font-bold">24</p>
+                <p class="text-xs text-white/80">获得学分</p>
+            </div>
+            <div class="text-center">
+                <p class="text-2xl font-bold">5</p>
+                <p class="text-xs text-white/80">收藏活动</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 功能菜单 -->
+    <div class="container mx-auto px-4 py-4">
+        <!-- 标签页导航 -->
+        <div class="bg-white rounded-xl shadow-custom mb-4 overflow-hidden">
+            <div class="flex border-b border-gray-200">
+                <button class="tab-btn flex-1 py-3 text-center text-sm font-medium text-primary border-b-2 border-primary" data-tab="registrations">
+                    报名记录
+                </button>
+                <button class="tab-btn flex-1 py-3 text-center text-sm font-medium text-gray-500" data-tab="tickets">
+                    我的凭证
+                </button>
+                <button class="tab-btn flex-1 py-3 text-center text-sm font-medium text-gray-500" data-tab="favorites">
+                    我的收藏
+                </button>
+            </div>
+        </div>
+
+        <!-- 标签页内容 -->
+        <div class="tab-content">
+            <!-- 报名记录 -->
+            <div id="registrations-tab" class="tab-pane active">
+                <!-- 筛选器 -->
+                <div class="bg-white rounded-xl shadow-custom p-4 mb-4">
+                    <div class="flex space-x-2 overflow-x-auto pb-2">
+                        <button class="filter-btn flex-shrink-0 bg-primary text-white px-4 py-1.5 rounded-full text-sm font-medium" data-status="all">
+                            全部
+                        </button>
+                        <button class="filter-btn flex-shrink-0 bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium border border-gray-200" data-status="pending">
+                            待审核
+                        </button>
+                        <button class="filter-btn flex-shrink-0 bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium border border-gray-200" data-status="approved">
+                            已通过
+                        </button>
+                        <button class="filter-btn flex-shrink-0 bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium border border-gray-200" data-status="cancelled">
+                            已取消
+                        </button>
+                        <button class="filter-btn flex-shrink-0 bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium border border-gray-200" data-status="signed">
+                            已签到
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 报名记录列表 -->
+                <div class="space-y-4">
+                    <!-- 记录项 1 - 待审核 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-base font-bold text-gray-800">人工智能与未来教育发展学术讲座</h3>
+                                <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full">待审核</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-3">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-15 14:00</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>主楼302</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">报名时间: 2024-11-12 10:30</span>
+                                <button class="text-xs text-primary">取消报名</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 记录项 2 - 已通过 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-base font-bold text-gray-800">校园志愿服务日 - 社区环境美化活动</h3>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">已通过</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-3">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-20 09:00</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>校外社区</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">报名时间: 2024-11-10 15:45</span>
+                                <a href="signin.html" class="bg-primary text-white text-xs px-3 py-1 rounded-full">签到</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 记录项 3 - 已签到 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-base font-bold text-gray-800">校园音乐节 - 乐队演出与音乐工作坊</h3>
+                                <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full">已签到</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-3">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-05 18:00</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>大学生活动中心</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">签到时间: 2024-11-05 17:45</span>
+                                <span class="text-xs text-green-600">已获得2学分</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 记录项 4 - 已取消 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-base font-bold text-gray-800 line-through">生物医学工程前沿技术与应用研讨会</h3>
+                                <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">已取消</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-3">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-18 13:30</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>科学馆报告厅</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">取消时间: 2024-11-16 09:20</span>
+                                <span class="text-xs text-gray-500">原因: 时间冲突</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的凭证 -->
+            <div id="tickets-tab" class="tab-pane hidden">
+                <div class="space-y-4">
+                    <!-- 凭证项 1 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-base font-bold text-gray-800">校园志愿服务日 - 社区环境美化活动</h3>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">有效</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-4">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-20 09:00</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>校外社区</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-32 h-32 bg-gray-100 flex items-center justify-center">
+                                    <i class="fa fa-qrcode text-gray-400 text-5xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>报名编号: EVT202411100023</span>
+                                <button class="text-primary">保存凭证</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 凭证项 2 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-base font-bold text-gray-800">校园音乐节 - 乐队演出与音乐工作坊</h3>
+                                <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">已使用</span>
+                            </div>
+                            <div class="flex items-center text-xs text-gray-500 mb-4">
+                                <div class="flex items-center mr-3">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>11-05 18:00</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>大学生活动中心</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-32 h-32 bg-gray-100 flex items-center justify-center opacity-50">
+                                    <i class="fa fa-qrcode text-gray-400 text-5xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>报名编号: EVT202411010056</span>
+                                <span class="text-gray-400">已使用</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的收藏 -->
+            <div id="favorites-tab" class="tab-pane hidden">
+                <div class="space-y-4">
+                    <!-- 收藏项 1 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="flex">
+                            <div class="w-24 h-24 bg-gray-100 flex items-center justify-center">
+                                <i class="fa fa-flask text-gray-400 text-3xl"></i>
+                            </div>
+                            <div class="flex-1 p-3">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="bg-blue-100 text-primary text-xs px-2 py-0.5 rounded-full">学术讲座</span>
+                                    <button class="text-gray-400">
+                                        <i class="fa fa-heart text-red-500"></i>
+                                    </button>
+                                </div>
+                                <h3 class="text-sm font-bold text-gray-800 mb-1 line-clamp-2">生物医学工程前沿技术与应用研讨会</h3>
+                                <div class="flex items-center text-xs text-gray-500 mb-2">
+                                    <div class="flex items-center mr-3">
+                                        <i class="fa fa-calendar-o mr-1"></i>
+                                        <span>11-22 13:30</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fa fa-map-marker mr-1"></i>
+                                        <span>科学馆报告厅</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">剩余名额: 60/100</span>
+                                    <a href="event-detail.html?id=5" class="bg-primary text-white text-xs px-2 py-1 rounded-full">查看详情</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 收藏项 2 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden">
+                        <div class="flex">
+                            <div class="w-24 h-24 bg-gray-100 flex items-center justify-center">
+                                <i class="fa fa-music text-gray-400 text-3xl"></i>
+                            </div>
+                            <div class="flex-1 p-3">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded-full">社团活动</span>
+                                    <button class="text-gray-400">
+                                        <i class="fa fa-heart text-red-500"></i>
+                                    </button>
+                                </div>
+                                <h3 class="text-sm font-bold text-gray-800 mb-1 line-clamp-2">校园音乐节 - 乐队演出与音乐工作坊</h3>
+                                <div class="flex items-center text-xs text-gray-500 mb-2">
+                                    <div class="flex items-center mr-3">
+                                        <i class="fa fa-calendar-o mr-1"></i>
+                                        <span>11-25 18:00</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fa fa-map-marker mr-1"></i>
+                                        <span>大学生活动中心</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">剩余名额: 120/200</span>
+                                    <a href="event-detail.html?id=4" class="bg-primary text-white text-xs px-2 py-1 rounded-full">查看详情</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+        <div class="flex justify-around">
+            <a href="index.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="events.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-th-large text-xl"></i>
+                <span class="text-xs mt-1">活动</span>
+            </a>
+            <a href="signin.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-qrcode text-xl"></i>
+                <span class="text-xs mt-1">签到</span>
+            </a>
+            <a href="messages.html" class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-all-300">
+                <i class="fa fa-bell-o text-xl"></i>
+                <span class="text-xs mt-1">消息</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center py-2 px-4 text-primary">
+                <i class="fa fa-user text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // 检查用户是否已登录
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                // 解析用户信息并更新页面
+                const userInfo = JSON.parse(user);
+                document.getElementById('userName').textContent = userInfo.name || '未登录';
+                document.getElementById('userInfo').textContent = `${userInfo.college || ''} | ${userInfo.major || ''} | ${userInfo.class || ''}`;
+            }
+            
+            // 标签页切换
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除所有标签页的活动状态
+                    tabBtns.forEach(b => {
+                        b.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                        b.classList.add('text-gray-500');
+                    });
+                    
+                    tabPanes.forEach(pane => {
+                        pane.classList.add('hidden');
+                        pane.classList.remove('active');
+                    });
+                    
+                    // 激活当前标签页
+                    this.classList.add('text-primary', 'border-b-2', 'border-primary');
+                    this.classList.remove('text-gray-500');
+                    
+                    document.getElementById(`${tabId}-tab`).classList.remove('hidden');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // 筛选器按钮点击事件
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const status = this.getAttribute('data-status');
+                    
+                    // 移除所有筛选按钮的活动状态
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                    });
+                    
+                    // 激活当前筛选按钮
+                    this.classList.add('bg-primary', 'text-white');
+                    this.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                    
+                    // 这里可以添加实际的筛选逻辑
+                    filterRegistrations(status);
+                });
+            });
+            
+            // 检查URL参数，如果有tab参数，则切换到对应标签页
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            if (tabParam && ['registrations', 'tickets', 'favorites'].includes(tabParam)) {
+                const tabBtn = document.querySelector(`.tab-btn[data-tab="${tabParam}"]`);
+                if (tabBtn) {
+                    tabBtn.click();
+                }
+            }
+        });
+        
+        // 筛选报名记录
+        function filterRegistrations(status) {
+            // 这里是模拟的筛选逻辑，实际应用中应该根据状态筛选数据
+            console.log(`筛选状态: ${status}`);
+            // 实际实现时，这里应该根据状态显示或隐藏对应的记录项
+        }
+    </script>
+</body>
+</html>
